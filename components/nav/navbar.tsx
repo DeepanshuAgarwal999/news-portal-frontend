@@ -1,6 +1,7 @@
 "use client";
 
-import {FormEvent, useEffect, useState} from "react";
+import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import Link from "next/link";
 import {usePathname, useRouter} from "next/navigation";
 import {useQuery} from "@tanstack/react-query";
@@ -85,6 +86,11 @@ export function Navbar() {
         event.preventDefault();
         const value = query.trim();
         if (value) router.push(`/search?q=${encodeURIComponent(value)}`);
+    }
+
+    function handleSearchSubmit(event: FormEvent) {
+        event.preventDefault();
+        setSearchOpen(false);
     }
 
     return (
@@ -195,11 +201,11 @@ export function Navbar() {
                                     onChange={(event) => setQuery(event.target.value)}
                                     placeholder="Search articles, magazines, and blogs..."
                                     aria-label="Search stories"
-                                    className="h-12 w-full rounded-full border bg-secondary/40 pl-12 pr-4 text-sm outline-none focus-border-acent"
+                                    className="h-12 w-full rounded-full border bg-secondary/40 pl-12 pr-4 text-sm outline-none focus:border-accent"
                                 />
                             </form>
                             {searchError && (
-                                <div className="mb-4 p-3 rounded bg-red-100 text-red-800 text-sm mb-4">
+                                <div className="mb-4 p-3 rounded bg-red-100 text-red-800 text-sm">
                                     {searchError}
                                 </div>
                             )}
@@ -241,7 +247,3 @@ export function Navbar() {
     )
 }
 
-function handleSearchSubmit(event: FormEvent) {
-  event.preventDefault();
-  setSearchOpen(false);
-}
