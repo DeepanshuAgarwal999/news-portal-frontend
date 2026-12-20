@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 215 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 45% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 45% 12%;
+    --primary: 217 48% 14%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 38 24% 93%;
+    --secondary-foreground: 215 45% 12%;
+    --muted: 40 18% 92%;
+    --muted-foreground: 215 12% 42%;
+    --accent: 16 86% 51%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38 16% 85%;
+    --input: 38 16% 85%;
+    --ring: 16 86% 51%;
+    --radius: 0.45rem;
+  }
+
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; scroll-padding-top: 10rem; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body), Georgia, serif;
+    font-feature-settings: "rlig" 1, "calt" 1, "liga" 1;
+    text-rendering: optimizeLegibility;
+    line-height: 1.7;
+    color: hsl(var(--foreground));
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display), Georgia, serif; }
+  ::selection { background: hsl(var(--accent) / 0.2); color: hsl(var(--primary)); }
+  :focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 3px; }
+}
+
+@layer components {
+  .prose-article { @apply text-foreground/80; max-width: 72ch; }
+  .prose-article > *:first-child { margin-top: 0; }
+  .prose-article p { @apply mb-6 text-[1.1rem] leading-[1.8]; }
+  .prose-article h2 { @apply mb-5 mt-14 text-3xl font-semibold leading-tight tracking-tight text-primary; }
+  .prose-article h3 { @apply mb-4 mt-12 text-2xl font-semibold leading-tight text-primary; }
+  .prose-article h4 { @apply mb-3 mt-10 text-xl font-semibold text-primary; }
+  .prose-article a { @apply font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent; }
+  .prose-article ul { @apply mb-7 list-disc space-y-3 pl-6 leading-8; }
+  .prose-article ol { @apply mb-7 list-decimal space-y-3 pl-6 leading-8; }
+  .prose-article img { @apply my-9 h-auto w-full rounded-lg; }
+  .prose-article figure { @apply my-9; }
+  .prose-article figcaption { @apply mt-3 text-center text-xs text-muted-foreground; }
+  .prose-article blockquote { @apply my-12 border-y border-accent/40 pl-4 py-8 text-xl font-medium italic leading-relaxed text-primary sm:px-8; }
+  .prose-article blockquote p { @apply mb-0 text-inherit; }
+  .prose-article pre { @apply mb-8 overflow-x-auto rounded-lg bg-primary p-5 font-mono text-sm text-primary-foreground; }
+  .prose-article table { @apply mb-8 w-full border-collapse text-sm; }
+  .prose-article th, .prose-article td { @apply border p-3 text-left; }
+  .prose-article hr { @apply my-12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
